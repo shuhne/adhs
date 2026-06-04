@@ -17,7 +17,9 @@ export function Results() {
   const instrument = getInstrument(instrumentId);
   const active = useSessionStore((s) => s.active());
 
-  if (!active) {
+  const selfRater = active?.raters.find((r) => r.role === 'self');
+
+  if (!active || !selfRater) {
     return (
       <Card className="max-w-2xl mx-auto">
         <p className="text-sm text-slate-500">Keine aktive Sitzung.</p>
@@ -26,7 +28,7 @@ export function Results() {
     );
   }
 
-  const raterId = active.raters.find((r) => r.role === 'self')!.id;
+  const raterId = selfRater.id;
   const answers = active.responses[instrumentId]?.[raterId]?.answers ?? {};
 
   // Part A drives the cutoff; full set drives domain subscores.

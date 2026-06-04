@@ -20,16 +20,18 @@ export function Runner() {
   const answer = useSessionStore((s) => s.answer);
   const [index, setIndex] = useState(0);
 
-  if (!active) {
+  const selfRater = active?.raters.find((r) => r.role === 'self');
+
+  if (!active || !selfRater) {
     return (
       <Card className="max-w-2xl mx-auto">
-        <p className="text-sm text-slate-500">Keine aktive Sitzung.</p>
+        <p className="text-sm text-slate-500">Keine aktive Sitzung. Bitte zuerst eine Sitzung einrichten.</p>
         <Button className="mt-4" onClick={() => navigate('/')}>Zur Startseite</Button>
       </Card>
     );
   }
 
-  const raterId = active.raters.find((r) => r.role === 'self')!.id;
+  const raterId = selfRater.id;
   const item = items[index];
   const selected = active.responses[instrumentId]?.[raterId]?.answers[item.id];
 
