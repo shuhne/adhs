@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADHS Self-Assessment (ASRS v1.1) – Wissenschaftlicher Screening-Test</title>
+  <meta name="description" content="Klinisch validierter ADHS-Screening-Test für Erwachsene basierend auf dem ASRS v1.1 der Weltgesundheitsorganisation (WHO). Anonym und direkt auswertbar.">
+  
+  <!-- Font Integration: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f4f8fa',
+              100: '#e8f0f5',
+              200: '#cadedb',
+              300: '#a1c2cf',
+              400: '#6f9ebe',
+              500: '#487da8',
+              600: '#38638b',
+              700: '#2f5172',
+              800: '#29435d',
+              900: '#24394f',
+              950: '#152230',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Styles: Calming aesthetics, custom progress circles & print layout -->
+  <style>
+    /* Smooth transition for screens */
+    .screen-fade {
+      transition: opacity 300ms ease-in-out, transform 300ms ease-in-out;
+    }
+    .screen-fade.hidden-fade {
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      position: absolute;
+      width: 100%;
+    }
+    
+    /* Option button active states */
+    .option-btn {
+      transition: all 200ms ease;
+    }
+
+    /* Calming Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f8fafc;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Highlighting for Matrix table print/view */
+    .shaded-cell {
+      background-color: rgba(226, 232, 240, 0.5); /* Soft gray background for shaded fields */
+      border: 1px dashed #cbd5e1;
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        background: white !important;
+        color: #1e293b !important;
+        font-family: 'Inter', sans-serif !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-area {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .page-break {
+        page-break-before: always;
+      }
+      .shaded-cell {
+        background-color: #f1f5f9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-badge {
+        border: 2px solid #1e293b !important;
+        background: #f8fafc !important;
+        color: #1e293b !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-bar {
+        background-color: #cbd5e1 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-bar-fill {
+        background-color: #475569 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-tr from-slate-50 via-blue-50/60 to-slate-100 text-slate-800 font-sans antialiased relative selection:bg-brand-100 selection:text-brand-900 pb-12">
+
+  <!-- Background decorative blur elements (No hectic animation, just calming visual structure) -->
+  <div class="fixed inset-0 -z-10 overflow-hidden no-print">
+    <div class="absolute -top-48 -right-48 h-96 w-96 rounded-full bg-blue-100/50 blur-3xl"></div>
+    <div class="absolute top-1/2 -left-24 h-[500px] w-[500px] rounded-full bg-slate-200/40 blur-3xl"></div>
+    <div class="absolute bottom-12 right-24 h-80 w-80 rounded-full bg-indigo-50/60 blur-3xl"></div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="container mx-auto px-4 pt-8 max-w-4xl min-h-[90vh] flex flex-col justify-between">
+    
+    <!-- App Header (Hidden on printing if needed, styled beautifully for UI) -->
+    <header class="mb-8 text-center no-print">
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/70 border border-slate-200/80 shadow-sm backdrop-blur-md mb-3 text-xs font-semibold text-brand-700 uppercase tracking-wider">
+        <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+        </svg>
+        Klinisch Fundiertes Assessment
+      </div>
+      <h1 class="text-3xl md:text-4xl font-extrabold font-display tracking-tight text-slate-900 mb-2">
+        ADHS Self-Assessment
+      </h1>
+      <p class="text-slate-500 text-sm md:text-base max-w-md mx-auto">
+        Klinische Symptom-Checkliste (WHO ASRS v1.1) für Erwachsene zur ersten Orientierung.
+      </p>
+    </header>
+
+    <!-- App Wrapper (Flexible Card Layout) -->
+    <div id="app-wrapper" class="bg-white/95 border border-slate-100 shadow-xl shadow-slate-100/50 rounded-2xl p-6 md:p-8 backdrop-blur-md flex-grow flex flex-col justify-between relative overflow-hidden transition-all duration-500 max-w-2xl mx-auto w-full print-card print-area">
+      
+      <!-- ================= PHASE 1: DISCLAIMER SCREEN ================= -->
+      <section id="screen-disclaimer" class="screen-fade flex flex-col justify-between h-full flex-grow">
+        <div>
+          <h2 class="text-2xl font-bold font-display text-slate-800 mb-4 flex items-center gap-2">
+            <span class="p-1.5 bg-amber-50 rounded-lg text-amber-600">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+              </svg>
+            </span>
+            Wichtiger Medizinischer Hinweis
+          </h2>
+          
+          <div class="space-y-4 text-slate-600 text-sm md:text-base leading-relaxed mb-6">
+            <p>
+              Dieses interaktive Online-Self-Assessment basiert auf der <strong>Adult ADHD Self-Report Scale (ASRS v1.1)</strong> der Weltgesundheitsorganisation (WHO). Es dient ausschließlich Ihrer persönlichen Orientierung und Information.
+            </p>
+            
+            <div class="p-4 bg-amber-50/50 border border-amber-200/60 rounded-xl space-y-2">
+              <h3 class="font-bold text-amber-800 text-sm uppercase tracking-wider flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-amber-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                </svg>
+                Keine Medizinische Diagnose
+              </h3>
+              <p class="text-amber-900/90 text-sm leading-relaxed">
+                Dieser Test kann und wird <strong>keine ärztliche oder psychologische Diagnose</strong> ersetzen. Eine ADHS (Aufmerksamkeitsdefizit-/Hyperaktivitätsstörung) ist ein komplexes klinisches Krankheitsbild. Die Diagnosestellung erfordert eine detaillierte Exploration Ihrer Entwicklungsgeschichte, eine differentialdiagnostische Abklärung sowie die Beurteilung der klinischen Beeinträchtigung durch eine spezialisierte Fachkraft (z. B. Psychiater, Psychotherapeut oder Neurologe).
+              </p>
+            </div>
+
+            <p>
+              <strong>Datenschutzhinweis:</strong> Ihre Antworten werden ausschließlich lokal in Ihrem Browser verarbeitet und in keiner Weise auf externen Servern gespeichert oder übertragen. Ihre Privatsphäre bleibt zu 100% geschützt.
+            </p>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100 pt-6">
+          <label class="flex items-start gap-3 cursor-pointer group mb-6 select-none">
+            <input type="checkbox" id="disclaimer-check" class="mt-1 w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300 transition cursor-pointer">
+            <span class="text-slate-600 text-xs md:text-sm group-hover:text-slate-900 transition">
+              Ich habe den medizinischen Disclaimer gelesen und verstanden. Ich stimme zu, dass dieses Screening rein zur Orientierung dient und kein Ersatz für einen Arztbesuch ist.
+            </span>
+          </label>
+          
+          <button id="btn-start" disabled class="w-full py-3.5 px-6 rounded-xl font-semibold text-white bg-brand-600 hover:bg-brand-700 disabled:opacity-40 disabled:hover:bg-brand-600 disabled:cursor-not-allowed shadow-md shadow-brand-600/10 hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2">
+            Assessment starten
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= PHASE 2: MODE SELECTION SCREEN ================= -->
+      <section id="screen-selection" class="screen-fade hidden-fade hidden flex flex-col justify-between h-full flex-grow">
+        <div>
+          <h2 class="text-2xl font-bold font-display text-slate-800 mb-2">
+            Wählen Sie Ihren Test-Modus
+          </h2>
+          <p class="text-slate-500 text-sm mb-6">
+            Wählen Sie den Umfang des Assessments. Beide Versionen nutzen die ASRS v1.1 Kriterien.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <!-- Short Test Button Card -->
+            <button onclick="selectMode('short')" class="group p-5 rounded-xl border border-slate-200/80 hover:border-brand-500 bg-slate-50 hover:bg-brand-50/30 text-left transition-all duration-300 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="p-2 bg-brand-100 rounded-lg text-brand-600 group-hover:bg-brand-200 group-hover:text-brand-700 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                  </span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded bg-brand-100 text-brand-800">2-3 Min</span>
+                </div>
+                <h3 class="font-bold text-slate-800 group-hover:text-brand-900 transition mb-1 text-base">
+                  Kurztest (Teil A Screener)
+                </h3>
+                <p class="text-slate-500 text-xs leading-relaxed">
+                  Die ersten 6 Kernfragen des WHO-Fragebogens. Statistisch am stärksten prädiktiv für ADHS im Erwachsenenalter.
+                </p>
+              </div>
+              <div class="mt-4 inline-flex items-center text-xs font-bold text-brand-600 group-hover:text-brand-800 gap-1">
+                Auswählen
+                <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </div>
+            </button>
+
+            <!-- Full Test Button Card -->
+            <button onclick="selectMode('full')" class="group p-5 rounded-xl border border-slate-200/80 hover:border-brand-500 bg-slate-50 hover:bg-brand-50/30 text-left transition-all duration-300 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="p-2 bg-indigo-100 rounded-lg text-indigo-600 group-hover:bg-indigo-200 group-hover:text-indigo-700 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                    </svg>
+                  </span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">8-10 Min</span>
+                </div>
+                <h3 class="font-bold text-slate-800 group-hover:text-brand-900 transition mb-1 text-base">
+                  Vollständiger Test (ASRS v1.1)
+                </h3>
+                <p class="text-slate-500 text-xs leading-relaxed">
+                  Alle 18 Kriterien (Teil A & Teil B). Bietet eine differenzierte Symptomanalyse von Unaufmerksamkeit und Hyperaktivität.
+                </p>
+              </div>
+              <div class="mt-4 inline-flex items-center text-xs font-bold text-brand-600 group-hover:text-brand-800 gap-1">
+                Auswählen
+                <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100 pt-4 flex justify-between items-center text-xs text-slate-400">
+          <span>Quelle: World Health Organization (WHO) ASRS v1.1</span>
+          <button onclick="goToPhase('disclaimer')" class="hover:text-slate-600 font-semibold underline">Zurück zum Disclaimer</button>
+        </div>
+      </section>
+
+      <!-- ================= PHASE 3: QUESTIONNAIRE WIZARD SCREEN ================= -->
+      <section id="screen-wizard" class="screen-fade hidden-fade hidden flex flex-col justify-between h-full flex-grow">
+        <!-- Progress Header -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-400 uppercase mb-2 select-none">
+            <span id="question-badge-part" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-bold">Teil A (Screener)</span>
+            <span id="question-progress-text">Frage 1 von 6</span>
+          </div>
+          <!-- Progress Bar wrapper -->
+          <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden shadow-inner">
+            <div id="question-progress-bar" class="h-full bg-brand-500 rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Question Container -->
+        <div class="my-auto py-2">
+          <!-- Question Label / Concept -->
+          <span id="question-label" class="inline-block text-xs font-medium text-brand-600/90 mb-1.5 uppercase tracking-wide">Fokus & Zuverlässigkeit</span>
+          <h2 id="question-text" class="text-xl md:text-2xl font-bold font-display text-slate-800 leading-snug mb-6">
+            Wie oft haben Sie Probleme, die letzten Feinheiten einer Arbeit zum Abschluss zu bringen, nachdem Sie die wesentlichen Punkte erledigt haben?
+          </h2>
+          
+          <p class="text-slate-400 text-xs mb-4 italic select-none">Bezogen auf Ihr Erleben in den letzten 6 Monaten:</p>
+
+          <!-- Answers Options Grid -->
+          <div class="space-y-2.5">
+            <button onclick="answerQuestion(0)" class="option-btn w-full p-3.5 px-4 rounded-xl border border-slate-200/80 hover:border-brand-500 hover:bg-brand-50/10 text-left font-medium text-slate-700 hover:text-slate-900 transition flex items-center justify-between group shadow-sm focus:outline-none">
+              <span class="text-sm md:text-base">Nie</span>
+              <span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center group-hover:border-brand-500 transition-colors">
+                <span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
+              </span>
+            </button>
+            <button onclick="answerQuestion(1)" class="option-btn w-full p-3.5 px-4 rounded-xl border border-slate-200/80 hover:border-brand-500 hover:bg-brand-50/10 text-left font-medium text-slate-700 hover:text-slate-900 transition flex items-center justify-between group shadow-sm focus:outline-none">
+              <span class="text-sm md:text-base">Selten</span>
+              <span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center group-hover:border-brand-500 transition-colors">
+                <span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
+              </span>
+            </button>
+            <button onclick="answerQuestion(2)" class="option-btn w-full p-3.5 px-4 rounded-xl border border-slate-200/80 hover:border-brand-500 hover:bg-brand-50/10 text-left font-medium text-slate-700 hover:text-slate-900 transition flex items-center justify-between group shadow-sm focus:outline-none">
+              <span class="text-sm md:text-base">Manchmal</span>
+              <span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center group-hover:border-brand-500 transition-colors">
+                <span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
+              </span>
+            </button>
+            <button onclick="answerQuestion(3)" class="option-btn w-full p-3.5 px-4 rounded-xl border border-slate-200/80 hover:border-brand-500 hover:bg-brand-50/10 text-left font-medium text-slate-700 hover:text-slate-900 transition flex items-center justify-between group shadow-sm focus:outline-none">
+              <span class="text-sm md:text-base">Oft</span>
+              <span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center group-hover:border-brand-500 transition-colors">
+                <span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
+              </span>
+            </button>
+            <button onclick="answerQuestion(4)" class="option-btn w-full p-3.5 px-4 rounded-xl border border-slate-200/80 hover:border-brand-500 hover:bg-brand-50/10 text-left font-medium text-slate-700 hover:text-slate-900 transition flex items-center justify-between group shadow-sm focus:outline-none">
+              <span class="text-sm md:text-base">Sehr oft</span>
+              <span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center group-hover:border-brand-500 transition-colors">
+                <span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Wizard Navigation Footer -->
+        <div class="border-t border-slate-100 pt-5 mt-6 flex items-center justify-between">
+          <button id="wizard-back" onclick="previousQuestion()" class="py-2 px-4 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-50 font-semibold transition flex items-center gap-1.5 text-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+            Zurück
+          </button>
+          <button id="wizard-next" disabled onclick="nextQuestion()" class="py-2.5 px-5 rounded-lg text-white bg-brand-600 hover:bg-brand-700 disabled:opacity-40 disabled:cursor-not-allowed font-semibold transition flex items-center gap-1.5 text-sm">
+            Weiter
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= PHASE 4: RESULTS SCREEN ================= -->
+      <section id="screen-results" class="screen-fade hidden-fade hidden space-y-6 flex-grow">
+        
+        <!-- Document Header (Only visible on printing report) -->
+        <div class="print-only hidden mb-6 border-b-2 border-slate-800 pb-4">
+          <h2 class="text-2xl font-bold uppercase tracking-wide">Klinischer Screening-Befundbericht</h2>
+          <div class="flex justify-between text-xs mt-2 text-slate-500">
+            <span>Diagnostisches Hilfsmittel: WHO ASRS v1.1 (Adult ADHD Self-Report Scale)</span>
+            <span>Ausstellungsdatum: <span id="print-date">04.06.2026</span></span>
+          </div>
+        </div>
+
+        <!-- Result Overview Header Card -->
+        <div class="flex flex-col md:flex-row items-center gap-6 p-6 rounded-2xl bg-slate-50 border border-slate-200/60 shadow-inner">
+          <!-- Circular Progress SVG Ring -->
+          <div class="relative w-32 h-32 flex-shrink-0 flex items-center justify-center">
+            <svg class="w-full h-full transform -rotate-90">
+              <circle cx="64" cy="64" r="54" stroke-width="8" stroke="#e2e8f0" fill="transparent" class="print-bar"/>
+              <circle cx="64" cy="64" r="54" stroke-width="8" stroke-dasharray="339.292" stroke-linecap="round" fill="transparent" id="result-ring-fill" class="print-bar-fill transition-all duration-1000 ease-out"/>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="result-score-text" class="text-3xl font-extrabold text-slate-800 font-display">0/6</span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Punkte (Teil A)</span>
+            </div>
+          </div>
+          
+          <div class="space-y-2 flex-grow text-center md:text-left">
+            <div id="result-status-badge" class="inline-flex px-3 py-1 rounded-full text-xs font-bold print-badge">
+              Keine Auffälligkeit
+            </div>
+            <h3 id="result-headline" class="text-xl font-bold font-display text-slate-800">
+              Kein Hinweis auf eine ADHS-Symptomatik
+            </h3>
+            <p id="result-summary-text" class="text-slate-500 text-sm leading-relaxed">
+              Ihr Testergebnis liegt im unauffälligen Bereich.
+            </p>
+          </div>
+        </div>
+
+        <!-- Specific Clinical Action Recommendation Banner -->
+        <div id="result-banner" class="p-5 rounded-xl border flex gap-3 text-sm leading-relaxed">
+          <div class="flex-shrink-0 mt-0.5" id="result-banner-icon">
+            <!-- Both icons are pre-rendered; the script toggles which one is shown -->
+            <svg data-icon="positive" class="hidden w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+            </svg>
+            <svg data-icon="negative" class="hidden w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-800 mb-1" id="result-banner-title">Empfehlung:</h4>
+            <p id="result-banner-text" class="text-slate-600"></p>
+          </div>
+        </div>
+
+        <!-- Detailed Domain Scoring Bars (Only visible if full test is chosen) -->
+        <div id="detailed-breakdown-section" class="space-y-4">
+          <h4 class="text-sm font-bold font-display text-slate-700 uppercase tracking-wider">
+            Symptomdomänen (DSM-IV-basiert)
+          </h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Inattention Card -->
+            <div class="p-4 border border-slate-100 rounded-xl bg-white space-y-3">
+              <div class="flex justify-between items-center text-xs font-bold text-slate-500 uppercase">
+                <span>Unaufmerksamkeit (Inattention)</span>
+                <span id="score-inattention" class="text-slate-800">0/9 Kriterien</span>
+              </div>
+              <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden print-bar">
+                <div id="bar-inattention" class="h-full bg-brand-500 rounded-full print-bar-fill" style="width: 0%"></div>
+              </div>
+              <p class="text-[11px] text-slate-400 leading-normal">
+                Symptome wie Ablenkbarkeit, Organisationsmangel, Vergesslichkeit und Prokrastination.
+              </p>
+            </div>
+            <!-- Hyperactivity Card -->
+            <div class="p-4 border border-slate-100 rounded-xl bg-white space-y-3">
+              <div class="flex justify-between items-center text-xs font-bold text-slate-500 uppercase">
+                <span>Hyperaktivität & Impulsivität</span>
+                <span id="score-hyperactivity" class="text-slate-800">0/9 Kriterien</span>
+              </div>
+              <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden print-bar">
+                <div id="bar-hyperactivity" class="h-full bg-indigo-500 rounded-full print-bar-fill" style="width: 0%"></div>
+              </div>
+              <p class="text-[11px] text-slate-400 leading-normal">
+                Symptome wie motorische Unruhe, Rededrang, innere Getriebenheit und Impulsivität im Verhalten.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expandable Response Matrix Section -->
+        <details class="group border border-slate-200/70 rounded-xl overflow-hidden no-print">
+          <summary class="flex justify-between items-center p-4 bg-slate-50 hover:bg-slate-100/50 cursor-pointer select-none font-bold text-sm text-slate-700 transition">
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-slate-400 group-open:rotate-90 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+              Antwort-Matrix & Shading einsehen (WHO-Spezifikation)
+            </span>
+            <span class="text-xs font-normal text-slate-400 group-open:hidden">Klicken zum Öffnen</span>
+          </summary>
+          <div class="p-4 border-t border-slate-150 bg-white overflow-x-auto">
+            <p class="text-xs text-slate-400 mb-3 leading-relaxed">
+              Die untenstehende Tabelle spiegelt das offizielle WHO ASRS v1.1 Protokoll wider. Die <span class="bg-slate-100 border border-slate-200 px-1 py-0.5 rounded text-[10px] text-slate-500">grau gestrichelten Bereiche</span> stellen klinisch relevante Symptomfrequenzen (Shaded Boxes) dar. Ein Punkt wird vergeben, wenn Ihre Antwort in ein solches schattiertes Feld fällt.
+            </p>
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50/80 text-slate-500 select-none">
+                  <th class="py-2.5 px-3 font-semibold w-1/2">Frage</th>
+                  <th class="py-2.5 px-1 font-semibold text-center">Nie</th>
+                  <th class="py-2.5 px-1 font-semibold text-center">Selten</th>
+                  <th class="py-2.5 px-1 font-semibold text-center">Manchmal</th>
+                  <th class="py-2.5 px-1 font-semibold text-center">Oft</th>
+                  <th class="py-2.5 px-1 font-semibold text-center">Sehr oft</th>
+                </tr>
+              </thead>
+              <tbody id="response-matrix-body" class="divide-y divide-slate-100 text-slate-600">
+                <!-- Rows injected dynamically by JS -->
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <!-- Printable Report Matrix (Purely structured table for printing, hidden in desktop UI) -->
+        <div class="print-only hidden page-break pt-8">
+          <h3 class="text-base font-bold uppercase tracking-wider mb-4 border-b pb-1.5">Ausführliche Antwortmatrix (ASRS v1.1)</h3>
+          <p class="text-xs text-slate-500 mb-4">
+            Die schattierten Kästchen kennzeichnen Antworten, die auf klinisch bedeutsame ADHS-Symptome hinweisen. Häkchen (✓) repräsentieren die Antworten des Nutzers.
+          </p>
+          <table class="w-full text-left text-[10pt] border-collapse border border-slate-300">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-300 text-slate-700">
+                <th class="py-2 px-3 border-r border-slate-300 font-semibold w-[45%]">Frage</th>
+                <th class="py-2 px-1 border-r border-slate-300 font-semibold text-center w-[11%]">Nie</th>
+                <th class="py-2 px-1 border-r border-slate-300 font-semibold text-center w-[11%]">Selten</th>
+                <th class="py-2 px-1 border-r border-slate-300 font-semibold text-center w-[11%]">Manchmal</th>
+                <th class="py-2 px-1 border-r border-slate-300 font-semibold text-center w-[11%]">Oft</th>
+                <th class="py-2 px-1 font-semibold text-center w-[11%]">Sehr oft</th>
+              </tr>
+            </thead>
+            <tbody id="print-matrix-body" class="divide-y divide-slate-300">
+              <!-- Print Rows injected dynamically by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Repeated Legal Medical Disclaimer -->
+        <div class="p-4 bg-slate-50 border border-slate-200/50 rounded-xl text-slate-400 text-xs leading-relaxed">
+          <p>
+            <strong>Wichtiger medizinischer Hinweis:</strong> Dieses Screening ist ein reiner Selbsttest und liefert ausschließlich eine statistische Indikation. Es ist weder eine Diagnose noch ein Nachweis. Bitte besprechen Sie dieses Resultat mit Ihrem Arzt, Psychotherapeuten oder einer Fachberatungsstelle, um eine verlässliche und qualifizierte differentialdiagnostische Untersuchung durchführen zu lassen.
+          </p>
+        </div>
+
+        <!-- Actions panel -->
+        <div class="border-t border-slate-100 pt-6 flex flex-col sm:flex-row gap-3 justify-between no-print">
+          <button onclick="resetAssessment()" class="py-3 px-6 rounded-xl font-bold text-slate-500 hover:text-slate-800 hover:bg-slate-50 border border-slate-200 transition text-center text-sm flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H17"></path>
+            </svg>
+            Test wiederholen
+          </button>
+          
+          <button onclick="window.print()" class="py-3 px-6 rounded-xl font-bold text-white bg-brand-600 hover:bg-brand-700 shadow-md shadow-brand-600/10 hover:shadow-lg transition-all duration-300 text-center text-sm flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-3a2 2 0 00-2-2H9a2 2 0 00-2 2v3a2 2 0 002 2zm5-14V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+            </svg>
+            Bericht drucken / PDF
+          </button>
+        </div>
+
+        <!-- Informative External Resources -->
+        <div class="border-t border-slate-100 pt-5 no-print">
+          <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Weiterführende Hilfen & Informationsquellen:</h4>
+          <ul class="space-y-2 text-xs text-brand-600">
+            <li>
+              <a href="https://www.adhs.info/" target="_blank" rel="noopener" class="font-semibold hover:underline flex items-center gap-1.5">
+                ADHS-Infoportal (Zentrales ADHS-Netz)
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.adhs-deutschland.de/" target="_blank" rel="noopener" class="font-semibold hover:underline flex items-center gap-1.5">
+                ADHS Deutschland e.V. (Selbsthilfeverband)
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- App Footer -->
+    <footer class="mt-8 text-center text-xs text-slate-400 no-print select-none">
+      <p>© 2026. Entwickelt nach offiziellen medizinischen ASRS v1.1-Spezifikationen.</p>
+      <p class="mt-1">Alle Berechnungen erfolgen lokal im Webbrowser. Es werden keine Daten erfasst.</p>
+    </footer>
+
+  </main>
+
+  <!-- State management & clinical scoring logic -->
+  <script src="app.js"></script>
+</body>
+</html>
