@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Button, Card } from '../ui/primitives';
+import { Card } from '../ui/primitives';
 
 export function DisclaimerGate({ children }: { children: ReactNode }) {
   const [accepted, setAccepted] = useState(false);
