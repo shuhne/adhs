@@ -1,5 +1,11 @@
 # ADHS Self-Assessment (WHO ASRS v1.1)
 
+> **Hinweis (ab M0):** Dieses Repository entwickelt sich vom statischen ASRS-Screener zu einem
+> internen Forschungsprototyp (React/TypeScript-SPA), der den klinischen ADHS-Diagnoseprozess
+> abbilden soll. Die ursprüngliche Single-File-App liegt unter [`legacy/`](legacy/). Siehe
+> [Roadmap](docs/roadmap.md), [M0-Spec](docs/superpowers/specs/2026-06-04-m0-foundation-design.md)
+> und die [ADRs](docs/adr/README.md).
+
 Ein schlanker, datenschutzfreundlicher Online-Selbsttest zur **ersten Orientierung**
 bei Verdacht auf ADHS im Erwachsenenalter. Basiert auf der **Adult ADHD Self-Report
 Scale (ASRS v1.1)** der Weltgesundheitsorganisation (WHO).
@@ -25,33 +31,28 @@ deinem Gerät.
   einen Arzttermin
 - Vollständig auf Deutsch, responsive, ohne Tracking
 
-## Nutzung
-
-Es ist kein Build-Schritt nötig. Du kannst die App auf zwei Wegen starten:
-
-**1. Direkt im Browser öffnen**
-
-```
-index.html im Browser öffnen (Doppelklick genügt)
-```
-
-**2. Über einen lokalen Webserver** (empfohlen, damit `app.js` zuverlässig lädt)
+## Entwicklung
 
 ```bash
-# Python 3
-python3 -m http.server 8000
-# danach: http://localhost:8000
+npm install
+npm run dev      # Entwicklungsserver (Vite)
+npm test         # Unit-Tests (Vitest)
+npm run build    # Produktions-Build (tsc -b && vite build)
 ```
 
 ## Aufbau
 
-| Datei         | Inhalt                                                      |
-| ------------- | ----------------------------------------------------------- |
-| `index.html`  | Markup, Styles (Tailwind CDN) und Layout aller Screens      |
-| `app.js`      | Zustandsverwaltung, Fragenkatalog und Scoring-Logik         |
+| Pfad             | Inhalt                                                             |
+| ---------------- | ----------------------------------------------------------------- |
+| `src/engine/`    | Framework-unabhängige Kernlogik: Typen, Scoring, Interpretation    |
+| `src/instruments/` | Instrument-Definitionen (z. B. ASRS v1.1) als Daten              |
+| `src/session/`   | Sitzungs-/Rollenmodell, IndexedDB-Persistenz, JSON-Export/Import   |
+| `src/routes/`, `src/components/`, `src/report/` | React-Views, UI-Bausteine, Druck-/PDF-Bericht |
+| `legacy/`        | Ursprüngliche statische Single-File-App (zur Referenz)             |
 
-Das Styling nutzt das [Tailwind CSS](https://tailwindcss.com/) CDN-Script –
-für ein Hobby-Projekt bewusst ohne Build-Pipeline gehalten.
+Die klinische Logik (Scoring, ASRS-Cutoff, Interpretation) liegt zentral und ist
+unit-getestet. Architekturentscheidungen sind in den [ADRs](docs/adr/README.md)
+dokumentiert.
 
 ## Quelle
 
